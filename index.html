@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C2718">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<title>تتبع أوردرك — حراء</title>
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<style>
+:root{
+  --g:#0C2718; --g2:#17452C; --g3:#2C6B47;
+  --cream:#FAF7EF; --card:#FFFFFF; --line:#E6DECB;
+  --ink:#1B2620; --mut:#6E7C72; --gold:#B8944A;
+  --red:#A33A1F; --ok:#1F7A4D;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.75;
+}
+img{max-width:100%; display:block}
+.wrap{max-width:520px; margin:0 auto; padding:0 18px 40px}
+
+header.top{background:var(--g); color:#fff; padding:18px 0 22px; border-bottom:3px solid var(--gold)}
+.top-in{max-width:520px; margin:0 auto; padding:0 18px; display:flex; align-items:center; gap:12px}
+.top-in img{width:46px; height:46px; border-radius:12px; box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.brand b{display:block; font-size:20px; line-height:1.2; letter-spacing:.5px}
+.brand span{display:block; font-size:12px; color:#C9D8CE; letter-spacing:.3px}
+
+h1{font-size:22px; margin:22px 0 6px; line-height:1.4}
+.lead{color:var(--mut); font-size:14px; margin:0 0 18px}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; box-shadow:0 1px 0 rgba(12,39,24,.03)}
+label{display:block; font-size:13px; color:var(--mut); margin:0 0 6px; font-weight:600}
+input{
+  width:100%; font:inherit; font-size:17px; color:var(--ink);
+  background:#FCFAF4; border:1px solid var(--line); border-radius:12px;
+  padding:14px 14px; margin:0 0 14px; outline:none; transition:border-color .15s, box-shadow .15s;
+}
+input:focus{border-color:var(--g3); box-shadow:0 0 0 3px rgba(44,107,71,.12); background:#fff}
+input.num{direction:ltr; text-align:right; letter-spacing:1px}
+button{
+  width:100%; font:inherit; font-size:17px; font-weight:700; color:#fff;
+  background:var(--g); border:0; border-radius:12px; padding:15px; cursor:pointer;
+  transition:opacity .15s;
+}
+button:active{opacity:.85}
+button[disabled]{opacity:.6}
+.hint{font-size:12px; color:var(--mut); text-align:center; margin:12px 0 0}
+
+.msg{margin:14px 0 0; font-size:14px; border-radius:12px; padding:12px 14px; line-height:1.6}
+.msg.err{background:#FBEDE8; color:var(--red); border:1px solid #F0D3C8}
+.msg.info{background:#F1F5F1; color:var(--g2); border:1px solid #DCE7DE}
+
+/* result */
+.res{margin-top:18px}
+.res-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 4px}
+.res-no{font-size:13px; color:var(--mut)}
+.res-no b{color:var(--ink); font-size:15px}
+.badge{font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px; background:#EAF2EC; color:var(--ok); white-space:nowrap}
+.badge.stop{background:#FBEDE8; color:var(--red)}
+.bar{height:6px; background:#E7EEE9; border-radius:99px; overflow:hidden; margin:12px 0 0}
+.bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,#2C6B47,#0C2718); border-radius:99px; transition:width .45s ease}
+.sec-t{font-size:12px; color:var(--mut); font-weight:700; letter-spacing:.3px; margin:20px 0 10px}
+.hi{font-size:15px; margin:6px 0 2px}
+.prod{font-size:15px; color:var(--g2); background:#F4F7F4; border-radius:12px; padding:11px 13px; margin:12px 0 4px; line-height:1.6}
+
+ol.steps{list-style:none; margin:16px 0 0; padding:0}
+ol.steps li{position:relative; padding:0 30px 18px 0; font-size:14px; color:var(--mut)}
+ol.steps li:before{
+  content:""; position:absolute; right:6px; top:6px; width:11px; height:11px; border-radius:50%;
+  background:var(--ok); box-shadow:0 0 0 3px #E4EFE7;
+}
+ol.steps li:after{content:""; position:absolute; right:11px; top:20px; bottom:2px; width:2px; background:#E4EFE7}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps li:last-child:after{display:none}
+ol.steps li .t{color:var(--ink); font-weight:600; display:block}
+ol.steps li .d{font-size:12px; color:var(--mut)}
+ol.steps li.cur:before{background:var(--g); box-shadow:0 0 0 4px rgba(12,39,24,.13)}
+ol.steps li.cur .t{color:var(--g)}
+
+.next{margin:18px 0 0; background:var(--g); color:#fff; border-radius:14px; padding:14px 16px}
+.next small{display:block; font-size:11px; color:#B9CEC1; letter-spacing:.4px; margin-bottom:4px}
+.next p{margin:0; font-size:15px; line-height:1.6}
+
+.dates{display:flex; gap:14px; flex-wrap:wrap; margin:14px 0 0; font-size:12px; color:var(--mut)}
+.dates span b{color:var(--ink); font-weight:600}
+
+a.wa{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin:18px 0 0; padding:14px; border-radius:12px; text-decoration:none;
+  background:#fff; color:var(--g); border:1.5px solid var(--g); font-weight:700; font-size:15px;
+}
+a.wa svg{width:19px; height:19px; fill:var(--g)}
+
+footer{text-align:center; font-size:12px; color:var(--mut); margin-top:26px; line-height:1.8}
+footer b{color:var(--g2)}
+.spin{display:inline-block; width:15px; height:15px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:sp .7s linear infinite; vertical-align:-2px; margin-left:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none !important}
+@media (min-width:560px){ h1{font-size:26px} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <img src="logo.jpg" alt="شعار حراء" width="46" height="46">
+    <div class="brand">
+      <b>حراء</b>
+      <span>سجاد صلاة مبطّن</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h1>أوردرك فين؟</h1>
+  <p class="lead">اكتب رقم الأوردر ورقم الموبايل اللي طلبت بيه، ونقولك الأوردر وصل لفين والخطوة اللي جاية.</p>
+
+  <form class="card" id="f" autocomplete="on">
+    <label for="no">رقم الأوردر</label>
+    <input id="no" class="num" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="مثال: 1" required>
+
+    <label for="ph">رقم الموبايل</label>
+    <input id="ph" class="num" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+
+    <button id="go" type="submit">شوف الأوردر</button>
+    <p class="hint">بيانات أوردرك بتظهر لك انت بس.</p>
+    <div class="msg err" id="err" role="alert" hidden></div>
+  </form>
+
+  <section class="res" id="res" hidden>
+    <div class="card">
+      <div class="res-head">
+        <div class="res-no">أوردر رقم <b id="r-no"></b></div>
+        <div class="badge" id="r-badge"></div>
+      </div>
+      <div class="bar"><i id="r-bar"></i></div>
+      <div class="hi" id="r-hi"></div>
+      <div class="prod" id="r-prod"></div>
+      <div class="sec-t" id="r-hist-t">مراحل الأوردر</div>
+      <ol class="steps" id="r-steps"></ol>
+      <div class="next">
+        <small>الخطوة اللي جاية</small>
+        <p id="r-next"></p>
+      </div>
+      <div class="dates" id="r-dates"></div>
+      <a class="wa" id="r-wa" href="https://wa.me/201555933869" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.34c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+        عندك سؤال؟ كلمنا على واتساب
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <b>حراء</b> — سجاد صلاة مبطّن<br>
+    لو الأوردر مش ظاهر، راجع رقم الأوردر والموبايل، أو كلمنا على واتساب.
+  </footer>
+</div>
+
+<noscript>
+  <div class="wrap"><div class="msg info">الصفحة محتاجة الجافاسكريبت. فعّله وجرب تاني.</div></div>
+</noscript>
+
+<script>
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycbyjuVESwxx1BpM3XMBbV55YXElkB0MmKaW5Esge8jOUUA_Nja_v-yrDXdIvfILb82nVzw/exec";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function jsonp(params){
+    return new Promise(function(resolve, reject){
+      var cb = 'hiraCb' + Math.random().toString(36).slice(2);
+      var script = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function(){ finish(); reject(new Error('timeout')); }, 18000);
+
+      function finish(){
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[cb]; } catch(e) { window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cb] = function(data){ finish(); resolve(data); };
+      script.onerror = function(){ finish(); reject(new Error('net')); };
+
+      var q = [];
+      for (var k in params){ if (params[k] !== undefined && params[k] !== null) q.push(k + '=' + encodeURIComponent(params[k])); }
+      q.push('cb=' + cb);
+      script.src = API + '?' + q.join('&');
+      document.body.appendChild(script);
+    });
+  }
+
+  function showErr(text){
+    var e = $('err');
+    e.textContent = text;
+    e.hidden = false;
+  }
+
+  function clearErr(){ $('err').hidden = true; }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  function render(o){
+    $('r-no').textContent = o.no;
+    var badge = $('r-badge');
+    badge.textContent = o.stageLabel || o.status || 'قيد المتابعة';
+    badge.className = 'badge' + (o.stopped ? ' stop' : '');
+
+    $('r-hi').textContent = o.name ? ('أهلاً ' + o.name) : '';
+    var prod = $('r-prod');
+    prod.textContent = o.product || '';
+    prod.hidden = !o.product;
+
+    var bar = $('r-bar');
+    bar.style.width = (o.stopped || !o.total ? 0 : Math.round(((o.stage + 1) / o.total) * 100)) + '%';
+
+    var steps = $('r-steps');
+    steps.innerHTML = '';
+    steps.hidden = false;
+    $('r-hist-t').hidden = false;
+
+    var events = (o.events && o.events.length) ? o.events.slice() : [];
+    if (!events.length && o.orderDate){
+      events = [{ t: 'اتسجل الأوردر', d: o.orderDate }];
+    }
+    events.forEach(function(ev, i){
+      var li = document.createElement('li');
+      if (i === events.length - 1 && !o.stopped) li.className = 'cur';
+      li.innerHTML = '<span class="t">' + esc(ev.t) + '</span>' +
+                     (ev.d ? '<span class="d">' + esc(ev.d) + '</span>' : '');
+      steps.appendChild(li);
+    });
+    if (!events.length){ steps.hidden = true; $('r-hist-t').hidden = true; }
+
+    $('r-next').textContent = o.next || '';
+
+    var dates = $('r-dates');
+    dates.innerHTML = '';
+    if (o.orderDate) dates.innerHTML += '<span>تاريخ الأوردر: <b>' + esc(o.orderDate) + '</b></span>';
+    if (o.lastUpdate && o.lastUpdate !== o.orderDate) dates.innerHTML += '<span>آخر تحديث: <b>' + esc(o.lastUpdate) + '</b></span>';
+    dates.hidden = !dates.innerHTML;
+
+    var wa = $('r-wa');
+    wa.href = 'https://wa.me/201555933869?text=' + encodeURIComponent('استفسار عن أوردر رقم ' + o.no);
+
+    $('res').hidden = false;
+    $('res').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  var form = $('f'), btn = $('go');
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    clearErr();
+
+    var no = $('no').value.replace(/[^\d]/g, '');
+    var ph = $('ph').value.replace(/[^\d]/g, '');
+
+    if (!no){ showErr('اكتب رقم الأوردر.'); return; }
+    if (ph.length < 8){ showErr('اكتب رقم الموبايل كامل.'); return; }
+
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.innerHTML = 'بندور على أوردرك<span class="spin"></span>';
+    $('res').hidden = true;
+
+    jsonp({ no: no, ph: ph }).then(function(data){
+      btn.disabled = false;
+      btn.textContent = label;
+      if (!data || data.ok !== true){
+        showErr((data && data.msg) || 'مفيش أوردر بالرقم والموبايل دول. راجع البيانات وجرب تاني.');
+        return;
+      }
+      render(data.o);
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = label;
+      showErr('النت بطيء أو فيه مشكلة في الاتصال. جرب تاني بعد شوية.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

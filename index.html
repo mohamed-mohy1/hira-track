@@ -208,6 +208,13 @@ footer b{color:var(--g2)}
 
   function clearErr(){ $('err').hidden = true; }
 
+  function toLatinDigits(v){
+    return String(v == null ? '' : v)
+      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[^\d]/g, '');
+  }
+
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
@@ -267,8 +274,8 @@ footer b{color:var(--g2)}
     ev.preventDefault();
     clearErr();
 
-    var no = $('no').value.replace(/[^\d]/g, '');
-    var ph = $('ph').value.replace(/[^\d]/g, '');
+    var no = toLatinDigits($('no').value);
+    var ph = toLatinDigits($('ph').value);
 
     if (!no){ showErr('اكتب رقم الأوردر.'); return; }
     if (ph.length < 8){ showErr('اكتب رقم الموبايل كامل.'); return; }
